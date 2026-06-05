@@ -28,6 +28,7 @@ find_package(perception_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(shadow_mode_detection_eval_msgs REQUIRED)
 find_package(shape_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(stereo_msgs REQUIRED)
@@ -81,6 +82,7 @@ ament_target_dependencies(${TARGET_NAME}
   pluginlib
   rclcpp
   sensor_msgs
+  shadow_mode_detection_eval_msgs
   shape_msgs
   std_msgs
   stereo_msgs

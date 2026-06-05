@@ -108,6 +108,9 @@ event_detector_db_recording_plugin:
           # - sensor_msgs__RelativeHumidity
           # - sensor_msgs__Temperature
           # - sensor_msgs__TimeReference
+          # - shadow_mode_detection_eval_msgs__AggregatedMetrics
+          # - shadow_mode_detection_eval_msgs__DetectionEvalMetrics
+          # - shadow_mode_detection_eval_msgs__FrameMetrics
           # - shape_msgs__Mesh
           # - shape_msgs__MeshTriangle
           # - shape_msgs__Plane

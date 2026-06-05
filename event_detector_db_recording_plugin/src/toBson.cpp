@@ -5766,6 +5766,47 @@ value toBson(const sensor_msgs::msg::TimeReference& msg) {
   << finalize;
 }
 
+value toBson(const shadow_mode_detection_eval_msgs::msg::AggregatedMetrics& msg) {
+  return document{}
+    << "window_size"                << toBson(msg.window_size)                // int32
+    << "mean_delta_position"        << toBson(msg.mean_delta_position)        // float64
+    << "std_delta_position"         << toBson(msg.std_delta_position)         // float64
+    << "p50_delta_position"         << toBson(msg.p50_delta_position)         // float64
+    << "p90_delta_position"         << toBson(msg.p90_delta_position)         // float64
+    << "mean_delta_yaw"             << toBson(msg.mean_delta_yaw)             // float64
+    << "std_delta_yaw"              << toBson(msg.std_delta_yaw)              // float64
+    << "p50_delta_yaw"              << toBson(msg.p50_delta_yaw)              // float64
+    << "p90_delta_yaw"              << toBson(msg.p90_delta_yaw)              // float64
+    << "mean_divergence_ratio"      << toBson(msg.mean_divergence_ratio)      // float64
+    << "max_divergence_ratio"       << toBson(msg.max_divergence_ratio)       // float64
+    << "class_mismatch_rate"        << toBson(msg.class_mismatch_rate)        // float64
+    << "mean_detection_count_ratio" << toBson(msg.mean_detection_count_ratio) // float64
+  << finalize;
+}
+
+value toBson(const shadow_mode_detection_eval_msgs::msg::DetectionEvalMetrics& msg) {
+  return document{}
+    << "header"             << toBson(msg.header)             // std_msgs/Header
+    << "threshold_exceeded" << toBson(msg.threshold_exceeded) // bool
+    << "trigger_reason"     << toBson(msg.trigger_reason)     // string
+    << "frame"              << toBson(msg.frame)              // shadow_mode_detection_eval_msgs/FrameMetrics
+    << "window"             << toBson(msg.window)             // shadow_mode_detection_eval_msgs/AggregatedMetrics
+  << finalize;
+}
+
+value toBson(const shadow_mode_detection_eval_msgs::msg::FrameMetrics& msg) {
+  return document{}
+    << "matched_count"         << toBson(msg.matched_count)         // int32
+    << "baseline_only_count"   << toBson(msg.baseline_only_count)   // int32
+    << "candidate_only_count"  << toBson(msg.candidate_only_count)  // int32
+    << "divergence_ratio"      << toBson(msg.divergence_ratio)      // float64
+    << "mean_delta_position"   << toBson(msg.mean_delta_position)   // float64
+    << "mean_delta_yaw"        << toBson(msg.mean_delta_yaw)        // float64
+    << "mean_delta_confidence" << toBson(msg.mean_delta_confidence) // float64
+    << "class_mismatches"      << toBson(msg.class_mismatches)      // int32
+  << finalize;
+}
+
 value toBson(const shape_msgs::msg::Mesh& msg) {
   return document{}
     << "triangles" << toBson(msg.triangles) // shape_msgs/MeshTriangle[]

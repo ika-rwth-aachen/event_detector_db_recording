@@ -14,7 +14,6 @@ pkgs=(
     etsi_its_vam_ts_msgs
     geometry_msgs
     nav_msgs
-    perception_msgs
     sensor_msgs
     shape_msgs
     std_msgs
@@ -27,6 +26,8 @@ pkgs=(
 
 upstream_pkgs=(
     event_detector_db_recording_msgs
+    perception_msgs
+    shadow_mode_detection_eval_msgs
 )
 
 rm -f ./includes.hpp ./header.hpp ./source.cpp ./external.txt
@@ -41,7 +42,7 @@ for pkg in "${pkgs[@]}"; do
     done
 done
 for pkg in "${upstream_pkgs[@]}"; do
-    for m in /docker-ros/ws/install/event_detector_db_recording_msgs/share/${pkg}/msg/*.msg; do
+    for m in /docker-ros/ws/install/${pkg}/share/${pkg}/msg/*.msg; do
         echo $m
         ../genMsgToBson.py -m include ${pkg} -rv 2 $m >> ./includes.hpp
         ../genMsgToBson.py -m h ${pkg} -rv 2 $m >> ./header.hpp
