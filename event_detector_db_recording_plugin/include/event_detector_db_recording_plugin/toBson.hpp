@@ -1604,6 +1604,7 @@ bsoncxx::document::value toBson(const sensor_msgs::msg::TimeReference& msg);
 bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::AggregatedMetrics& msg);
 bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::DetectionEvalMetrics& msg);
 bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::FrameMetrics& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::ModelInfo& msg);
 bsoncxx::document::value toBson(const shape_msgs::msg::Mesh& msg);
 bsoncxx::document::value toBson(const shape_msgs::msg::MeshTriangle& msg);
 bsoncxx::document::value toBson(const shape_msgs::msg::Plane& msg);

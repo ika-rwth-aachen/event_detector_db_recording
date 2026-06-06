@@ -5787,6 +5787,8 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::AggregatedMetrics& msg)
 value toBson(const shadow_mode_detection_eval_msgs::msg::DetectionEvalMetrics& msg) {
   return document{}
     << "header"             << toBson(msg.header)             // std_msgs/Header
+    << "baseline_model"     << toBson(msg.baseline_model)     // shadow_mode_detection_eval_msgs/ModelInfo
+    << "candidate_model"    << toBson(msg.candidate_model)    // shadow_mode_detection_eval_msgs/ModelInfo
     << "threshold_exceeded" << toBson(msg.threshold_exceeded) // bool
     << "trigger_reason"     << toBson(msg.trigger_reason)     // string
     << "frame"              << toBson(msg.frame)              // shadow_mode_detection_eval_msgs/FrameMetrics
@@ -5804,6 +5806,15 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::FrameMetrics& msg) {
     << "mean_delta_yaw"        << toBson(msg.mean_delta_yaw)        // float64
     << "mean_delta_confidence" << toBson(msg.mean_delta_confidence) // float64
     << "class_mismatches"      << toBson(msg.class_mismatches)      // int32
+  << finalize;
+}
+
+value toBson(const shadow_mode_detection_eval_msgs::msg::ModelInfo& msg) {
+  return document{}
+    << "name"        << toBson(msg.name)        // string
+    << "version"     << toBson(msg.version)     // string
+    << "checkpoint"  << toBson(msg.checkpoint)  // string
+    << "description" << toBson(msg.description) // string
   << finalize;
 }
 
