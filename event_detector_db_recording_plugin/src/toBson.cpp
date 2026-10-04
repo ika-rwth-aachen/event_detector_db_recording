@@ -5781,6 +5781,19 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::AggregatedMetrics& msg)
     << "max_divergence_ratio"       << toBson(msg.max_divergence_ratio)       // float64
     << "class_mismatch_rate"        << toBson(msg.class_mismatch_rate)        // float64
     << "mean_detection_count_ratio" << toBson(msg.mean_detection_count_ratio) // float64
+    << "mean_discrepancy_score"     << toBson(msg.mean_discrepancy_score)     // float64
+    << "max_discrepancy_score"      << toBson(msg.max_discrepancy_score)      // float64
+    << "cusum_channels"             << toBson(msg.cusum_channels)             // string[]
+    << "cusum_upper"                << toBson(msg.cusum_upper)                // float64[]
+    << "cusum_lower"                << toBson(msg.cusum_lower)                // float64[]
+    << "reference_mu"               << toBson(msg.reference_mu)               // float64[]
+    << "reference_sigma"            << toBson(msg.reference_sigma)            // float64[]
+    << "reference_ready"            << toBson(msg.reference_ready)            // bool
+    << "frames_evaluated"           << toBson(msg.frames_evaluated)           // int32
+    << "unpaired_frames"            << toBson(msg.unpaired_frames)            // int32
+    << "triggers_fired"             << toBson(msg.triggers_fired)             // int32
+    << "triggers_suppressed"        << toBson(msg.triggers_suppressed)        // int32
+    << "budget_remaining_s"         << toBson(msg.budget_remaining_s)         // float64
   << finalize;
 }
 
@@ -5792,12 +5805,21 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::DetectionEvalMetrics& m
     << "threshold_exceeded" << toBson(msg.threshold_exceeded) // bool
     << "trigger_reason"     << toBson(msg.trigger_reason)     // string
     << "frame"              << toBson(msg.frame)              // shadow_mode_detection_eval_msgs/FrameMetrics
+    << "discrepancies"      << toBson(msg.discrepancies)      // shadow_mode_detection_eval_msgs/ObjectDiscrepancy[]
+    << "triggers"           << toBson(msg.triggers)           // shadow_mode_detection_eval_msgs/TriggerEvent[]
     << "window"             << toBson(msg.window)             // shadow_mode_detection_eval_msgs/AggregatedMetrics
+  << finalize;
+}
+
+value toBson(const shadow_mode_detection_eval_msgs::msg::DiscrepancyCategory& msg) {
+  return document{}
+    << "value" << toBson(msg.value) // uint8
   << finalize;
 }
 
 value toBson(const shadow_mode_detection_eval_msgs::msg::FrameMetrics& msg) {
   return document{}
+    << "frame_stamp"           << toBson(msg.frame_stamp)           // builtin_interfaces/Time
     << "matched_count"         << toBson(msg.matched_count)         // int32
     << "baseline_only_count"   << toBson(msg.baseline_only_count)   // int32
     << "candidate_only_count"  << toBson(msg.candidate_only_count)  // int32
@@ -5806,6 +5828,20 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::FrameMetrics& msg) {
     << "mean_delta_yaw"        << toBson(msg.mean_delta_yaw)        // float64
     << "mean_delta_confidence" << toBson(msg.mean_delta_confidence) // float64
     << "class_mismatches"      << toBson(msg.class_mismatches)      // int32
+    << "category_counts"       << toBson(msg.category_counts)       // int32[]
+    << "discrepancy_score"     << toBson(msg.discrepancy_score)     // float64
+    << "score_components"      << toBson(msg.score_components)      // float64[]
+    << "mean_dx"               << toBson(msg.mean_dx)               // float64
+    << "mean_dy"               << toBson(msg.mean_dy)               // float64
+    << "mean_offset"           << toBson(msg.mean_offset)           // float64
+    << "mean_d_lon"            << toBson(msg.mean_d_lon)            // float64
+    << "mean_d_lat"            << toBson(msg.mean_d_lat)            // float64
+    << "mean_dz"               << toBson(msg.mean_dz)               // float64
+    << "mean_dl_rel"           << toBson(msg.mean_dl_rel)           // float64
+    << "mean_dw_rel"           << toBson(msg.mean_dw_rel)           // float64
+    << "mean_dh_rel"           << toBson(msg.mean_dh_rel)           // float64
+    << "mean_dyaw"             << toBson(msg.mean_dyaw)             // float64
+    << "mean_d_confidence"     << toBson(msg.mean_d_confidence)     // float64
   << finalize;
 }
 
@@ -5815,6 +5851,47 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::ModelInfo& msg) {
     << "version"     << toBson(msg.version)     // string
     << "checkpoint"  << toBson(msg.checkpoint)  // string
     << "description" << toBson(msg.description) // string
+  << finalize;
+}
+
+value toBson(const shadow_mode_detection_eval_msgs::msg::ObjectDiscrepancy& msg) {
+  return document{}
+    << "category"         << toBson(msg.category)         // shadow_mode_detection_eval_msgs/DiscrepancyCategory
+    << "baseline_index"   << toBson(msg.baseline_index)   // int32
+    << "candidate_index"  << toBson(msg.candidate_index)  // int32
+    << "baseline_class"   << toBson(msg.baseline_class)   // uint8
+    << "candidate_class"  << toBson(msg.candidate_class)  // uint8
+    << "position"         << toBson(msg.position)         // geometry_msgs/Point
+    << "iou_bev"          << toBson(msg.iou_bev)          // float64
+    << "dx"               << toBson(msg.dx)               // float64
+    << "dy"               << toBson(msg.dy)               // float64
+    << "d_lon"            << toBson(msg.d_lon)            // float64
+    << "d_lat"            << toBson(msg.d_lat)            // float64
+    << "dz"               << toBson(msg.dz)               // float64
+    << "dl_rel"           << toBson(msg.dl_rel)           // float64
+    << "dw_rel"           << toBson(msg.dw_rel)           // float64
+    << "dh_rel"           << toBson(msg.dh_rel)           // float64
+    << "dyaw"             << toBson(msg.dyaw)             // float64
+    << "d_confidence"     << toBson(msg.d_confidence)     // float64
+    << "persistence_hits" << toBson(msg.persistence_hits) // uint8
+    << "confirmed"        << toBson(msg.confirmed)        // bool
+  << finalize;
+}
+
+value toBson(const shadow_mode_detection_eval_msgs::msg::TriggerEvent& msg) {
+  return document{}
+    << "trigger_class"      << toBson(msg.trigger_class)      // uint8
+    << "morphology"         << toBson(msg.morphology)         // uint8
+    << "dominant_category"  << toBson(msg.dominant_category)  // shadow_mode_detection_eval_msgs/DiscrepancyCategory
+    << "channel"            << toBson(msg.channel)            // string
+    << "score"              << toBson(msg.score)              // float64
+    << "cusum_statistic"    << toBson(msg.cusum_statistic)    // float64
+    << "cusum_threshold"    << toBson(msg.cusum_threshold)    // float64
+    << "objects"            << toBson(msg.objects)            // shadow_mode_detection_eval_msgs/ObjectDiscrepancy[]
+    << "recording_id"       << toBson(msg.recording_id)       // string
+    << "suppressed"         << toBson(msg.suppressed)         // bool
+    << "suppression_reason" << toBson(msg.suppression_reason) // string
+    << "budget_remaining_s" << toBson(msg.budget_remaining_s) // float64
   << finalize;
 }
 
