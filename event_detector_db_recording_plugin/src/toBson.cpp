@@ -5783,6 +5783,9 @@ value toBson(const shadow_mode_detection_eval_msgs::msg::AggregatedMetrics& msg)
     << "mean_detection_count_ratio" << toBson(msg.mean_detection_count_ratio) // float64
     << "mean_discrepancy_score"     << toBson(msg.mean_discrepancy_score)     // float64
     << "max_discrepancy_score"      << toBson(msg.max_discrepancy_score)      // float64
+    << "window_discrepancy_rate"    << toBson(msg.window_discrepancy_rate)    // float64
+    << "total_discrepancy_rate"     << toBson(msg.total_discrepancy_rate)     // float64
+    << "total_category_counts"      << toBson(msg.total_category_counts)      // int64[]
     << "cusum_channels"             << toBson(msg.cusum_channels)             // string[]
     << "cusum_upper"                << toBson(msg.cusum_upper)                // float64[]
     << "cusum_lower"                << toBson(msg.cusum_lower)                // float64[]
