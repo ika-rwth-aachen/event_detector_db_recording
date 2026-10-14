@@ -2,7 +2,7 @@ repositories:
   event_detector:
     type: git
     url: https://gitlab.ika.rwth-aachen.de/fb-fi/its-modules/analysis/event_detector.git
-    version: improve/add-application_monitoring_interfaces
+    version: add-application_monitoring_interfaces
   event_detector_db_recording_msgs:
     type: git
     url: https://github.com/ika-rwth-aachen/event_detector_db_recording_msgs.git
