@@ -3,7 +3,7 @@
 <package format="3">
 
   <name>event_detector_db_recording_plugin</name>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <description>event_detector action plugin for writing data from buffer to a database</description>
   <license>Apache-2.0</license>
 
