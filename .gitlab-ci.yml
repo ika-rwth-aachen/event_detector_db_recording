@@ -14,7 +14,7 @@ docker-ros:
   variables:
     PLATFORM: amd64
     TARGET: dev,run
-    BASE_IMAGE: rwthika/ros2:jazzy
+    BASE_IMAGE: rwthika/ros2:jazzy-ros-base-v26.11b
     RMW_IMPLEMENTATION: rmw_zenoh_cpp
     COMMAND: ros2 launch event_detector_db_recording_plugin event_detector_db_recording_plugin.launch.py startup_state:=3
     TARGET_CMAKE_ARGS: '-DCMAKE_EXPORT_COMPILE_COMMANDS=1'

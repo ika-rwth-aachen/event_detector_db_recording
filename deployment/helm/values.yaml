@@ -1,6 +1,6 @@
 openadservice:
   name: event-detector-db-recording
-  image: gitlab.ika.rwth-aachen.de:5050/fb-fi/its-modules/analysis/event_detector_db_recording:v1.0.1
+  image: gitlab.ika.rwth-aachen.de:5050/fb-fi/its-modules/analysis/event_detector_db_recording:v1.1.0
   env:
     # --- name ------
     NAMESPACE: /
