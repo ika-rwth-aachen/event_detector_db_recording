@@ -35,7 +35,7 @@ jobs:
         with:
           platform: amd64
           target: dev,run
-          base-image: rwthika/ros2:jazzy
+          base-image: rwthika/ros2:jazzy-ros-base-v26.11b
           rmw-implementation: rmw_zenoh_cpp
           command: ros2 launch event_detector_db_recording_plugin event_detector_db_recording_plugin.launch.py startup_state:=3
           recursive-vcs-import-max-depth: 1
