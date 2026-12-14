@@ -31,7 +31,7 @@ jobs:
           sudo swapon /mnt/swapfile
           free -h
           df -h
-      - uses: ika-rwth-aachen/docker-ros@recursive-vcs-import-max-depth # TODO: switch back to @main once merged
+      - uses: ika-rwth-aachen/docker-ros@main
         with:
           platform: amd64
           target: dev,run
