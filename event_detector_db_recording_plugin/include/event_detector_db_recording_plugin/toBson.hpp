@@ -750,6 +750,12 @@
 #include <sensor_msgs/msg/relative_humidity.hpp>
 #include <sensor_msgs/msg/temperature.hpp>
 #include <sensor_msgs/msg/time_reference.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/aggregated_metrics.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/detection_eval_metrics.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/discrepancy_category.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/frame_metrics.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/object_discrepancy.hpp>
+#include <shadow_mode_detection_eval_msgs/msg/trigger_event.hpp>
 #include <shape_msgs/msg/mesh.hpp>
 #include <shape_msgs/msg/mesh_triangle.hpp>
 #include <shape_msgs/msg/plane.hpp>
@@ -1577,6 +1583,13 @@ bsoncxx::document::value toBson(const sensor_msgs::msg::RegionOfInterest& msg);
 bsoncxx::document::value toBson(const sensor_msgs::msg::RelativeHumidity& msg);
 bsoncxx::document::value toBson(const sensor_msgs::msg::Temperature& msg);
 bsoncxx::document::value toBson(const sensor_msgs::msg::TimeReference& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::AggregatedMetrics& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::DetectionEvalMetrics& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::DiscrepancyCategory& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::FrameMetrics& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::ModelInfo& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::ObjectDiscrepancy& msg);
+bsoncxx::document::value toBson(const shadow_mode_detection_eval_msgs::msg::TriggerEvent& msg);
 bsoncxx::document::value toBson(const shape_msgs::msg::Mesh& msg);
 bsoncxx::document::value toBson(const shape_msgs::msg::MeshTriangle& msg);
 bsoncxx::document::value toBson(const shape_msgs::msg::Plane& msg);

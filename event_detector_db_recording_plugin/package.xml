@@ -3,7 +3,7 @@
 <package format="3">
 
   <name>event_detector_db_recording_plugin</name>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
   <description>event_detector action plugin for writing data from buffer to a database</description>
   <license>Apache-2.0</license>
 
@@ -36,6 +36,7 @@
   <depend>pluginlib</depend>
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
+  <depend>shadow_mode_detection_eval_msgs</depend>
   <depend>shape_msgs</depend>
   <depend>std_msgs</depend>
   <depend>stereo_msgs</depend>
